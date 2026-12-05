@@ -1,0 +1,441 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Extract — Paperclip PDF</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F1D1A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#32302D',
+        'on-primary-container': '#F6F0EA',
+        'secondary': '#9A3412',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FB923C',
+        'on-secondary-container': '#1F1D1A',
+        'accent': '#F97316',
+        'on-accent': '#1F1D1A',
+        'accent-soft': '#FFEDD5',
+        'on-accent-soft': '#431407',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FCF9F0',
+        'on-background': '#1C1C17',
+        'surface': '#FCF9F0',
+        'surface-dim': '#DCDAD1',
+        'surface-bright': '#FCF9F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F3EB',
+        'surface-container': '#F1EEE5',
+        'surface-container-high': '#EBE8DF',
+        'surface-container-highest': '#E5E2DA',
+        'on-surface': '#1C1C17',
+        'on-surface-variant': '#4A463F',
+        'outline': '#7C766E',
+        'outline-variant': '#CDC5BC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Subdomain Header -->
+    <header class="border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="#" class="inline-flex items-center gap-gutter-sm group">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent text-on-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+          </span>
+          <span class="font-display text-title-md text-on-surface" data-design-text-token="title-md">Paperclip PDF</span>
+        </a>
+
+        <nav aria-label="PDF tools" class="flex flex-wrap items-center gap-gutter-xs bg-surface-container-low p-gutter-xs rounded-full border border-outline-variant">
+          <a href="#" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">call_merge</span>
+            <span data-design-text-token="label-md">Merge</span>
+          </a>
+          <a href="#" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_cut</span>
+            <span data-design-text-token="label-md">Extract</span>
+          </a>
+          <a href="#" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">image</span>
+            <span data-design-text-token="label-md">Image to PDF</span>
+          </a>
+        </nav>
+
+        <div class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant">
+          <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">lock</span>
+          <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">extract.paperclip.pdf</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Title & Step Strip -->
+      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+            Extract PDF pages
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+            Click pages to include them, or type a range like 1–3, 6 to pull out a clean subset.
+          </p>
+        </div>
+
+        <!-- Horizontal Step Strip -->
+        <ol aria-label="Extract progress" class="inline-flex items-center gap-gutter-xs bg-surface-container-low p-gutter-xs rounded-full border border-outline-variant self-start shrink-0">
+          <li class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm shrink-0">
+            <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm">1. Load PDF</span>
+          </li>
+          <li class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm shrink-0">
+            <span data-design-text-token="label-sm">2. Pick pages</span>
+          </li>
+          <li class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm shrink-0">
+            <span data-design-text-token="label-sm">3. Extract</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Main Paper Workbench -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+
+        <!-- Loaded File Banner -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-12 rounded-sm bg-accent text-on-accent flex items-center justify-center shrink-0">
+              <span class="font-mono text-mono-sm font-bold">PDF</span>
+            </div>
+            <div>
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Annual_Design_Report_2026.pdf</p>
+              <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">8 pages · 4.1 MB</p>
+            </div>
+          </div>
+
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change ease-state-change self-start sm:self-center">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-md">Change PDF</span>
+          </button>
+        </div>
+
+        <!-- Range Input & Preset Chips -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <label for="page-range-input" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Pages</label>
+            <input id="page-range-input" type="text" value="1, 2, 4, 7" aria-label="Page range" class="w-44 rounded-md border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-xs font-mono text-mono-md text-on-surface focus:border-primary focus:ring-2 focus:ring-accent focus:outline-none">
+            <button type="button" onclick="selectPreset(&#39;all&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md hover:bg-accent-soft hover:border-accent transition-colors duration-state-change">All</button>
+            <button type="button" onclick="selectPreset(&#39;odd&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md hover:bg-accent-soft hover:border-accent transition-colors duration-state-change">Odd</button>
+            <button type="button" onclick="selectPreset(&#39;even&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md hover:bg-accent-soft hover:border-accent transition-colors duration-state-change">Even</button>
+            <button type="button" onclick="selectPreset(&#39;none&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">Clear</button>
+          </div>
+
+          <span id="selected-count-pill" class="px-gutter-md py-gutter-xs rounded-full bg-accent-soft text-on-accent-soft font-mono text-mono-sm tabular-nums self-start lg:self-center" data-design-text-token="mono-sm">
+            4 pages selected
+          </span>
+        </div>
+
+        <!-- Page Thumbnail Grid -->
+        <div id="page-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+          <!-- Page 1 (selected) -->
+          <div role="button" tabindex="0" data-page="1" data-selected="true" onclick="togglePage(this)" class="page-card flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-accent-soft border-2 border-accent cursor-pointer transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface font-bold tabular-nums">Page 01</span>
+              <span class="check-badge inline-flex items-center justify-center w-6 h-6 rounded-full bg-accent text-on-accent">
+                <span class="material-symbols-outlined text-body-md">check</span>
+              </span>
+            </div>
+            <div class="aspect-[3/4] rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-10 h-2 rounded-full bg-accent"></div>
+                <div class="w-3/4 h-2.5 rounded-full bg-primary"></div>
+                <div class="w-1/2 h-2 rounded-full bg-outline-variant"></div>
+              </div>
+              <p class="font-body text-label-sm text-on-surface-variant">Cover &amp; Brief</p>
+            </div>
+          </div>
+
+          <!-- Page 2 (selected) -->
+          <div role="button" tabindex="0" data-page="2" data-selected="true" onclick="togglePage(this)" class="page-card flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-accent-soft border-2 border-accent cursor-pointer transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface font-bold tabular-nums">Page 02</span>
+              <span class="check-badge inline-flex items-center justify-center w-6 h-6 rounded-full bg-accent text-on-accent">
+                <span class="material-symbols-outlined text-body-md">check</span>
+              </span>
+            </div>
+            <div class="aspect-[3/4] rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-2/3 h-2 rounded-full bg-primary"></div>
+                <div class="w-full h-1.5 rounded-full bg-outline-variant"></div>
+                <div class="w-5/6 h-1.5 rounded-full bg-outline-variant"></div>
+                <div class="w-4/6 h-1.5 rounded-full bg-outline-variant"></div>
+              </div>
+              <p class="font-body text-label-sm text-on-surface-variant">Contents</p>
+            </div>
+          </div>
+
+          <!-- Page 3 -->
+          <div role="button" tabindex="0" data-page="3" data-selected="false" onclick="togglePage(this)" class="page-card flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary cursor-pointer transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Page 03</span>
+              <span class="check-badge inline-flex items-center justify-center w-6 h-6 rounded-full bg-surface-container-lowest border border-outline-variant text-transparent">
+                <span class="material-symbols-outlined text-body-md">check</span>
+              </span>
+            </div>
+            <div class="aspect-[3/4] rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-1/2 h-2 rounded-full bg-on-surface-variant"></div>
+                <div class="w-full h-12 rounded-sm bg-surface-container"></div>
+              </div>
+              <p class="font-body text-label-sm text-on-surface-variant">Key Metrics</p>
+            </div>
+          </div>
+
+          <!-- Page 4 (selected) -->
+          <div role="button" tabindex="0" data-page="4" data-selected="true" onclick="togglePage(this)" class="page-card flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-accent-soft border-2 border-accent cursor-pointer transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface font-bold tabular-nums">Page 04</span>
+              <span class="check-badge inline-flex items-center justify-center w-6 h-6 rounded-full bg-accent text-on-accent">
+                <span class="material-symbols-outlined text-body-md">check</span>
+              </span>
+            </div>
+            <div class="aspect-[3/4] rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-3/5 h-2 rounded-full bg-primary"></div>
+                <div class="w-full h-1.5 rounded-full bg-outline-variant"></div>
+                <div class="w-4/5 h-1.5 rounded-full bg-outline-variant"></div>
+              </div>
+              <p class="font-body text-label-sm text-on-surface-variant">Design Tokens</p>
+            </div>
+          </div>
+
+          <!-- Page 5 -->
+          <div role="button" tabindex="0" data-page="5" data-selected="false" onclick="togglePage(this)" class="page-card flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary cursor-pointer transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Page 05</span>
+              <span class="check-badge inline-flex items-center justify-center w-6 h-6 rounded-full bg-surface-container-lowest border border-outline-variant text-transparent">
+                <span class="material-symbols-outlined text-body-md">check</span>
+              </span>
+            </div>
+            <div class="aspect-[3/4] rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-2/3 h-2 rounded-full bg-on-surface-variant"></div>
+                <div class="w-full h-1.5 rounded-full bg-outline-variant"></div>
+                <div class="w-5/6 h-1.5 rounded-full bg-outline-variant"></div>
+              </div>
+              <p class="font-body text-label-sm text-on-surface-variant">User Research</p>
+            </div>
+          </div>
+
+          <!-- Page 6 -->
+          <div role="button" tabindex="0" data-page="6" data-selected="false" onclick="togglePage(this)" class="page-card flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary cursor-pointer transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Page 06</span>
+              <span class="check-badge inline-flex items-center justify-center w-6 h-6 rounded-full bg-surface-container-lowest border border-outline-variant text-transparent">
+                <span class="material-symbols-outlined text-body-md">check</span>
+              </span>
+            </div>
+            <div class="aspect-[3/4] rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-1/2 h-2 rounded-full bg-on-surface-variant"></div>
+                <div class="w-full h-10 rounded-sm bg-surface-container"></div>
+              </div>
+              <p class="font-body text-label-sm text-on-surface-variant">Q4 Roadmap</p>
+            </div>
+          </div>
+
+          <!-- Page 7 (selected) -->
+          <div role="button" tabindex="0" data-page="7" data-selected="true" onclick="togglePage(this)" class="page-card flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-accent-soft border-2 border-accent cursor-pointer transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface font-bold tabular-nums">Page 07</span>
+              <span class="check-badge inline-flex items-center justify-center w-6 h-6 rounded-full bg-accent text-on-accent">
+                <span class="material-symbols-outlined text-body-md">check</span>
+              </span>
+            </div>
+            <div class="aspect-[3/4] rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-3/4 h-2 rounded-full bg-primary"></div>
+                <div class="w-full h-1.5 rounded-full bg-outline-variant"></div>
+                <div class="w-2/3 h-1.5 rounded-full bg-outline-variant"></div>
+              </div>
+              <p class="font-body text-label-sm text-on-surface-variant">Budget Table</p>
+            </div>
+          </div>
+
+          <!-- Page 8 -->
+          <div role="button" tabindex="0" data-page="8" data-selected="false" onclick="togglePage(this)" class="page-card flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary cursor-pointer transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Page 08</span>
+              <span class="check-badge inline-flex items-center justify-center w-6 h-6 rounded-full bg-surface-container-lowest border border-outline-variant text-transparent">
+                <span class="material-symbols-outlined text-body-md">check</span>
+              </span>
+            </div>
+            <div class="aspect-[3/4] rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="w-1/3 h-2 rounded-full bg-on-surface-variant"></div>
+                <div class="w-full h-1.5 rounded-full bg-outline-variant"></div>
+              </div>
+              <p class="font-body text-label-sm text-on-surface-variant">Sign-off</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export Action Footer -->
+        <div class="pt-gutter-md border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Output:</span>
+            <div class="inline-flex items-center gap-gutter-xs bg-surface-container-low p-gutter-xs rounded-full border border-outline-variant">
+              <button type="button" onclick="setMode(this)" class="mode-btn px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm">Single PDF</button>
+              <button type="button" onclick="setMode(this)" class="mode-btn px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm hover:text-on-surface">Separate PDFs</button>
+            </div>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_cut</span>
+            <span id="extract-cta-label" data-design-text-token="label-lg">Extract 4 pages</span>
+          </button>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Paperclip PDF · Processed locally in your browser with zero server uploads.
+        </p>
+        <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+          merge · extract · img2pdf
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function syncExtractUI() {
+      const cards = Array.from(document.querySelectorAll('#page-grid .page-card'));
+      const selected = [];
+      cards.forEach(card => {
+        const isSelected = card.dataset.selected === 'true';
+        const badge = card.querySelector('.check-badge');
+        if (isSelected) {
+          selected.push(card.dataset.page);
+          card.classList.remove('bg-surface-container-low', 'border-outline-variant', 'border');
+          card.classList.add('bg-accent-soft', 'border-2', 'border-accent');
+          badge.classList.remove('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-transparent');
+          badge.classList.add('bg-accent', 'text-on-accent');
+        } else {
+          card.classList.remove('bg-accent-soft', 'border-2', 'border-accent');
+          card.classList.add('bg-surface-container-low', 'border', 'border-outline-variant');
+          badge.classList.remove('bg-accent', 'text-on-accent');
+          badge.classList.add('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-transparent');
+        }
+      });
+      document.getElementById('page-range-input').value = selected.join(', ');
+      document.getElementById('selected-count-pill').textContent = `${selected.length} ${selected.length === 1 ? 'page' : 'pages'} selected`;
+      document.getElementById('extract-cta-label').textContent = `Extract ${selected.length} ${selected.length === 1 ? 'page' : 'pages'}`;
+    }
+
+    function togglePage(card) {
+      card.dataset.selected = card.dataset.selected === 'true' ? 'false' : 'true';
+      syncExtractUI();
+    }
+
+    function selectPreset(preset) {
+      const cards = Array.from(document.querySelectorAll('#page-grid .page-card'));
+      cards.forEach(card => {
+        const num = Number(card.dataset.page);
+        if (preset === 'all') card.dataset.selected = 'true';
+        else if (preset === 'none') card.dataset.selected = 'false';
+        else if (preset === 'odd') card.dataset.selected = num % 2 === 1 ? 'true' : 'false';
+        else if (preset === 'even') card.dataset.selected = num % 2 === 0 ? 'true' : 'false';
+      });
+      syncExtractUI();
+    }
+
+    function setMode(btn) {
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.classList.remove('bg-accent', 'text-on-accent');
+        b.classList.add('text-on-surface-variant');
+      });
+      btn.classList.add('bg-accent', 'text-on-accent');
+      btn.classList.remove('text-on-surface-variant');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image to PDF — Paperclip PDF</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F1D1A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#32302D',
+        'on-primary-container': '#F6F0EA',
+        'secondary': '#9A3412',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FB923C',
+        'on-secondary-container': '#1F1D1A',
+        'accent': '#F97316',
+        'on-accent': '#1F1D1A',
+        'accent-soft': '#FFEDD5',
+        'on-accent-soft': '#431407',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FCF9F0',
+        'on-background': '#1C1C17',
+        'surface': '#FCF9F0',
+        'surface-dim': '#DCDAD1',
+        'surface-bright': '#FCF9F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F3EB',
+        'surface-container': '#F1EEE5',
+        'surface-container-high': '#EBE8DF',
+        'surface-container-highest': '#E5E2DA',
+        'on-surface': '#1C1C17',
+        'on-surface-variant': '#4A463F',
+        'outline': '#7C766E',
+        'outline-variant': '#CDC5BC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Subdomain Header -->
+    <header class="border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="#" class="inline-flex items-center gap-gutter-sm group">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent text-on-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+          </span>
+          <span class="font-display text-title-md text-on-surface" data-design-text-token="title-md">Paperclip PDF</span>
+        </a>
+
+        <nav aria-label="PDF tools" class="flex flex-wrap items-center gap-gutter-xs bg-surface-container-low p-gutter-xs rounded-full border border-outline-variant">
+          <a href="#" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">call_merge</span>
+            <span data-design-text-token="label-md">Merge</span>
+          </a>
+          <a href="#" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_cut</span>
+            <span data-design-text-token="label-md">Extract</span>
+          </a>
+          <a href="#" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">image</span>
+            <span data-design-text-token="label-md">Image to PDF</span>
+          </a>
+        </nav>
+
+        <div class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant">
+          <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">lock</span>
+          <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">img2pdf.paperclip.pdf</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Title & Step Strip -->
+      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+            Convert images to PDF
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+            Turn JPG, PNG, or WebP scans into a crisp, properly sized PDF with custom margins.
+          </p>
+        </div>
+
+        <!-- Horizontal Step Strip -->
+        <ol aria-label="Convert progress" class="inline-flex items-center gap-gutter-xs bg-surface-container-low p-gutter-xs rounded-full border border-outline-variant self-start shrink-0">
+          <li class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm shrink-0">
+            <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm">1. Add images</span>
+          </li>
+          <li class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm shrink-0">
+            <span data-design-text-token="label-sm">2. Page setup</span>
+          </li>
+          <li class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm shrink-0">
+            <span data-design-text-token="label-sm">3. Export PDF</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Two-Column Workbench -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left: Image Queue & Dropzone -->
+        <section class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-lg shadow-sm">
+          <div class="border-2 border-dashed border-outline-variant bg-surface-container-low hover:border-accent hover:bg-accent-soft transition-colors duration-state-change rounded-xl p-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-11 h-11 rounded-lg bg-accent text-on-accent flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_photo_alternate</span>
+              </div>
+              <div>
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Drop JPG, PNG, or WebP files</p>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Each image becomes one page in the final PDF.</p>
+              </div>
+            </div>
+            <button data-component-id="button-accent" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-accent text-on-accent font-label text-label-md hover:bg-secondary-container transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md">Add images</span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Image sequence</h2>
+            <span id="img-count-pill" class="px-gutter-md py-gutter-xs rounded-full bg-accent-soft text-on-accent-soft font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4 images</span>
+          </div>
+
+          <!-- 2x2 Image Cards Grid -->
+          <div id="image-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <!-- Image 1 -->
+            <article class="img-card flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-accent text-on-accent font-mono text-mono-sm font-bold tabular-nums img-index">01</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" onclick="rotateCard(this)" aria-label="Rotate image" class="w-8 h-8 rounded-md inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+                    <span class="material-symbols-outlined text-body-lg">rotate_right</span>
+                  </button>
+                  <button type="button" onclick="removeImageCard(this)" aria-label="Remove image" class="w-8 h-8 rounded-md inline-flex items-center justify-center text-on-surface-variant hover:bg-error-container hover:text-on-error-container">
+                    <span class="material-symbols-outlined text-body-lg">close</span>
+                  </button>
+                </div>
+              </div>
+              <div class="aspect-[4/3] rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-center justify-center">
+                <div class="w-24 h-28 rounded-sm bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col justify-between preview-doc">
+                  <div class="w-10 h-2 rounded-full bg-accent"></div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="w-full h-1.5 rounded-full bg-outline-variant"></div>
+                    <div class="w-3/4 h-1.5 rounded-full bg-outline-variant"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <p class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Receipt_Cafe_Nov.jpg</p>
+                <span class="font-mono text-mono-sm text-on-surface-variant shrink-0 tabular-nums">1.2 MB</span>
+              </div>
+            </article>
+
+            <!-- Image 2 -->
+            <article class="img-card flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-accent text-on-accent font-mono text-mono-sm font-bold tabular-nums img-index">02</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" onclick="rotateCard(this)" aria-label="Rotate image" class="w-8 h-8 rounded-md inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+                    <span class="material-symbols-outlined text-body-lg">rotate_right</span>
+                  </button>
+                  <button type="button" onclick="removeImageCard(this)" aria-label="Remove image" class="w-8 h-8 rounded-md inline-flex items-center justify-center text-on-surface-variant hover:bg-error-container hover:text-on-error-container">
+                    <span class="material-symbols-outlined text-body-lg">close</span>
+                  </button>
+                </div>
+              </div>
+              <div class="aspect-[4/3] rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-center justify-center">
+                <div class="w-28 h-20 rounded-sm bg-accent-soft border border-accent p-gutter-sm flex flex-col justify-between preview-doc">
+                  <div class="flex items-center gap-gutter-xs">
+                    <div class="w-6 h-6 rounded-sm bg-accent"></div>
+                    <div class="w-12 h-2 rounded-full bg-primary"></div>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-secondary"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <p class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Passport_Scan_Front.png</p>
+                <span class="font-mono text-mono-sm text-on-surface-variant shrink-0 tabular-nums">2.1 MB</span>
+              </div>
+            </article>
+
+            <!-- Image 3 -->
+            <article class="img-card flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-accent text-on-accent font-mono text-mono-sm font-bold tabular-nums img-index">03</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" onclick="rotateCard(this)" aria-label="Rotate image" class="w-8 h-8 rounded-md inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+                    <span class="material-symbols-outlined text-body-lg">rotate_right</span>
+                  </button>
+                  <button type="button" onclick="removeImageCard(this)" aria-label="Remove image" class="w-8 h-8 rounded-md inline-flex items-center justify-center text-on-surface-variant hover:bg-error-container hover:text-on-error-container">
+                    <span class="material-symbols-outlined text-body-lg">close</span>
+                  </button>
+                </div>
+              </div>
+              <div class="aspect-[4/3] rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-center justify-center">
+                <div class="w-32 h-22 rounded-sm bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs preview-doc">
+                  <div class="w-16 h-2 rounded-full bg-primary"></div>
+                  <div class="grid grid-cols-2 gap-gutter-xs">
+                    <div class="h-8 rounded-sm bg-accent-soft border border-accent"></div>
+                    <div class="h-8 rounded-sm bg-surface-container"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <p class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Whiteboard_Notes.webp</p>
+                <span class="font-mono text-mono-sm text-on-surface-variant shrink-0 tabular-nums">640 KB</span>
+              </div>
+            </article>
+
+            <!-- Image 4 -->
+            <article class="img-card flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-accent text-on-accent font-mono text-mono-sm font-bold tabular-nums img-index">04</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" onclick="rotateCard(this)" aria-label="Rotate image" class="w-8 h-8 rounded-md inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+                    <span class="material-symbols-outlined text-body-lg">rotate_right</span>
+                  </button>
+                  <button type="button" onclick="removeImageCard(this)" aria-label="Remove image" class="w-8 h-8 rounded-md inline-flex items-center justify-center text-on-surface-variant hover:bg-error-container hover:text-on-error-container">
+                    <span class="material-symbols-outlined text-body-lg">close</span>
+                  </button>
+                </div>
+              </div>
+              <div class="aspect-[4/3] rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-center justify-center">
+                <div class="w-24 h-28 rounded-sm bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col justify-between preview-doc">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="w-full h-1.5 rounded-full bg-outline-variant"></div>
+                    <div class="w-5/6 h-1.5 rounded-full bg-outline-variant"></div>
+                    <div class="w-4/6 h-1.5 rounded-full bg-outline-variant"></div>
+                  </div>
+                  <div class="w-12 h-3 rounded-sm bg-accent"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <p class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Signed_Contract_p2.jpg</p>
+                <span class="font-mono text-mono-sm text-on-surface-variant shrink-0 tabular-nums">980 KB</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Right: Page Setup & Export -->
+        <aside class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-lg shadow-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Page setup</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">A4 · Portrait</span>
+          </div>
+
+          <!-- Live Page Ratio Preview -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg flex items-center justify-center">
+            <div id="paper-preview" class="w-28 h-40 bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-md flex items-center justify-center shadow-sm transition-transform duration-state-change">
+              <div class="w-full h-full rounded-sm bg-accent-soft border border-accent flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">image</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paper Size -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Paper size</span>
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <button type="button" onclick="selectGroup(this, &#39;size&#39;)" class="size-chip px-gutter-sm py-gutter-xs rounded-md bg-accent text-on-accent font-label text-label-sm border border-accent">A4</button>
+              <button type="button" onclick="selectGroup(this, &#39;size&#39;)" class="size-chip px-gutter-sm py-gutter-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-sm border border-outline-variant hover:border-primary">Letter</button>
+              <button type="button" onclick="selectGroup(this, &#39;size&#39;)" class="size-chip px-gutter-sm py-gutter-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-sm border border-outline-variant hover:border-primary">Fit</button>
+            </div>
+          </div>
+
+          <!-- Orientation -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Orientation</span>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <button type="button" onclick="selectGroup(this, &#39;orient&#39;)" class="orient-chip px-gutter-sm py-gutter-xs rounded-md bg-accent text-on-accent font-label text-label-sm border border-accent">Portrait</button>
+              <button type="button" onclick="selectGroup(this, &#39;orient&#39;)" class="orient-chip px-gutter-sm py-gutter-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-sm border border-outline-variant hover:border-primary">Landscape</button>
+            </div>
+          </div>
+
+          <!-- Margins -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Margins</span>
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <button type="button" onclick="selectGroup(this, &#39;margin&#39;)" class="margin-chip px-gutter-sm py-gutter-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-sm border border-outline-variant hover:border-primary">None</button>
+              <button type="button" onclick="selectGroup(this, &#39;margin&#39;)" class="margin-chip px-gutter-sm py-gutter-xs rounded-md bg-accent text-on-accent font-label text-label-sm border border-accent">Small</button>
+              <button type="button" onclick="selectGroup(this, &#39;margin&#39;)" class="margin-chip px-gutter-sm py-gutter-xs rounded-md bg-surface-container-low text-on-surface font-label text-label-sm border border-outline-variant hover:border-primary">Wide</button>
+            </div>
+          </div>
+
+          <!-- Primary Convert CTA -->
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+            <span id="convert-cta-label" data-design-text-token="label-lg">Convert 4 images to PDF</span>
+          </button>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Paperclip PDF · Processed locally in your browser with zero server uploads.
+        </p>
+        <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+          merge · extract · img2pdf
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function selectGroup(btn, group) {
+      document.querySelectorAll(`.${group}-chip`).forEach(el => {
+        el.classList.remove('bg-accent', 'text-on-accent', 'border-accent');
+        el.classList.add('bg-surface-container-low', 'text-on-surface', 'border-outline-variant');
+      });
+      btn.classList.remove('bg-surface-container-low', 'text-on-surface', 'border-outline-variant');
+      btn.classList.add('bg-accent', 'text-on-accent', 'border-accent');
+
+      if (group === 'orient') {
+        const preview = document.getElementById('paper-preview');
+        if (btn.textContent.trim() === 'Landscape') {
+          preview.classList.remove('w-28', 'h-40');
+          preview.classList.add('w-40', 'h-28');
+        } else {
+          preview.classList.remove('w-40', 'h-28');
+          preview.classList.add('w-28', 'h-40');
+        }
+      }
+    }
+
+    function rotateCard(btn) {
+      const card = btn.closest('.img-card');
+      const doc = card.querySelector('.preview-doc');
+      const current = Number(doc.dataset.rot || 0) + 90;
+      doc.dataset.rot = current;
+      doc.style.transform = `rotate(${current}deg)`;
+    }
+
+    function removeImageCard(btn) {
+      btn.closest('.img-card').remove();
+      const cards = Array.from(document.querySelectorAll('#image-grid .img-card'));
+      cards.forEach((c, idx) => {
+        c.querySelector('.img-index').textContent = String(idx + 1).padStart(2, '0');
+      });
+      const n = cards.length;
+      document.getElementById('img-count-pill').textContent = `${n} ${n === 1 ? 'image' : 'images'}`;
+      document.getElementById('convert-cta-label').textContent = `Convert ${n} ${n === 1 ? 'image' : 'images'} to PDF`;
+    }
+  </script>
+
+
+</body></html>
