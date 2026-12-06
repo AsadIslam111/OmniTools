@@ -14,7 +14,7 @@ const SITE_NAME = 'Paperclip PDF';
 const TOOL_SUBDOMAINS = [
     'merge'   => 'pdfmerge',
     'extract' => 'pdfextract',
-    'img2pdf' => 'imgtopdf',
+    'img2pdf' => 'img2pdf',
 ];
 
 /**
