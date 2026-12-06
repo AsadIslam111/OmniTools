@@ -15,6 +15,7 @@ $subdomainLabel = current_subdomain_label($activeTool);
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($pageTitle) ?> — <?= e(SITE_NAME) ?></title>
   <meta name="description" content="<?= e($pageDescription) ?>">
+  <link rel="icon" type="image/png" href="/assets/omnitools-logo.png">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
     globalThis.tailwind = globalThis.tailwind || {};
@@ -163,11 +164,8 @@ $subdomainLabel = current_subdomain_label($activeTool);
     <!-- Shared Subdomain Header -->
     <header class="border-b border-outline-variant bg-surface-container-lowest">
       <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
-        <a href="<?= e(home_url()) ?>" class="inline-flex items-center gap-gutter-sm group">
-          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent text-on-accent group-hover:bg-secondary-container transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
-          </span>
-          <span class="font-display text-title-md text-on-surface"><?= e(SITE_NAME) ?></span>
+        <a href="<?= e(home_url()) ?>" class="inline-flex items-center">
+          <img src="/assets/omnitools-logo.png" alt="<?= e(SITE_NAME) ?>" class="h-10 w-auto">
         </a>
       </div>
     </header>

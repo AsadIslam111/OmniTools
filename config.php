@@ -8,7 +8,7 @@ declare(strict_types=1);
 // Optional: set your root domain explicitly in production (e.g., 'yourdomain.com').
 // Leave empty ('') to auto-detect from the incoming HTTP_HOST.
 const SITE_ROOT_DOMAIN = 'omni2do.com';
-const SITE_NAME = 'Paperclip PDF';
+const SITE_NAME = 'OMNI TOOLS';
 
 // Subdomain prefixes for each tool
 const TOOL_SUBDOMAINS = [
