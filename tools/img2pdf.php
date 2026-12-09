@@ -3,7 +3,7 @@
  * Image to PDF Tool — img2pdf.yourdomain.com
  */
 ?>
-<main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+<main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-col gap-gutter-md">
 
   <!-- Title & Step Strip -->
   <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
@@ -21,7 +21,7 @@
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
 
     <!-- Left: Image Queue & Dropzone -->
-    <section class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-lg workbench-shadow">
+    <section class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-md workbench-shadow">
       <div id="img-dropzone" class="border-2 border-dashed border-outline-variant bg-surface-container-low hover:border-accent hover:bg-accent-soft transition-colors duration-state-change rounded-xl p-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
           <div class="w-11 h-11 rounded-lg bg-accent text-on-accent flex items-center justify-center shrink-0">
@@ -51,7 +51,7 @@
       </div>
 
       <!-- Empty State -->
-      <div id="img-empty-state" class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+      <div id="img-empty-state" class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-lg text-center flex flex-col items-center gap-gutter-sm">
         <span class="material-symbols-outlined text-display-lg text-outline" aria-hidden="true">photo_library</span>
         <p class="font-title text-title-md text-on-surface">No images queued yet</p>
         <p class="font-body text-body-md text-on-surface-variant max-w-md">
@@ -64,15 +64,15 @@
     </section>
 
     <!-- Right: Page Setup & Export -->
-    <aside class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-lg workbench-shadow">
+    <aside class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-md workbench-shadow">
       <div class="flex items-center justify-between">
         <h2 class="font-headline text-headline-md text-on-surface">Page setup</h2>
         <span id="setup-summary-label" class="font-mono text-mono-sm text-on-surface-variant">A4 · Portrait</span>
       </div>
 
       <!-- Live Page Ratio Preview -->
-      <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg flex items-center justify-center min-h-[196px]">
-        <div id="paper-preview" class="w-28 h-40 bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-md flex items-center justify-center shadow-sm transition-all duration-state-change">
+      <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex items-center justify-center min-h-[140px]">
+        <div id="paper-preview" class="w-24 h-32 bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-sm flex items-center justify-center shadow-sm transition-all duration-state-change">
           <div class="w-full h-full rounded-sm bg-accent-soft border border-accent flex items-center justify-center">
             <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">image</span>
           </div>

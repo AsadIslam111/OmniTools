@@ -11,7 +11,7 @@ $activeTool = detect_active_tool();
 
 $meta = [
     'home' => [
-        'title'       => 'All PDF Tools',
+        'title'       => 'Omni Tools',
         'description' => 'Fast, private browser PDF tools—Merge, Extract, and Image to PDF—each on its own subdomain.',
         'view'        => __DIR__ . '/tools/home.php',
     ],

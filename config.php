@@ -141,10 +141,15 @@ function tool_url(string $tool): string
  */
 function home_url(): string
 {
-    $base = base_domain();
+    $host = current_host();
     $scheme = current_scheme();
     $port = current_port_suffix();
-    return $scheme . '://' . $base . $port . '/';
+
+    if ($host === 'localhost' || filter_var($host, FILTER_VALIDATE_IP)) {
+        return $scheme . '://' . $host . $port . '/';
+    }
+
+    return $scheme . '://home.' . base_domain() . $port . '/';
 }
 
 /**

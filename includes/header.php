@@ -126,13 +126,26 @@ $subdomainLabel = current_subdomain_label($activeTool);
       box-shadow: 0 12px 32px -12px rgba(31, 29, 26, 0.08);
     }
     @keyframes promoSlide {
-      0% { transform: translateX(100%); }
-      100% { transform: translateX(-100%); }
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .promo-slide-viewport {
+      container-type: inline-size;
+      overflow: hidden;
     }
     .promo-slide-track {
-      display: inline-block;
+      display: flex;
+      width: max-content;
       white-space: nowrap;
-      animation: promoSlide 18s linear infinite;
+      will-change: transform;
+      animation: promoSlide 22s linear infinite;
+    }
+    .promo-slide-item {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      min-width: 100cqi;
+      padding-right: 4rem;
     }
     .promo-slide-wrap:hover .promo-slide-track {
       animation-play-state: paused;
@@ -154,10 +167,15 @@ $subdomainLabel = current_subdomain_label($activeTool);
 
     <!-- Small Promo Slide -->
     <div class="promo-slide-wrap bg-primary text-on-primary text-xs font-label py-1.5 overflow-hidden border-b border-outline-variant">
-      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin overflow-hidden">
-        <a href="https://www.omni2do.com/" target="_blank" rel="noopener noreferrer" class="promo-slide-track hover:underline">
-          ✨ Get 10% discount on your first order — Build your website, app, or custom software with OMNI2DO →
-        </a>
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin promo-slide-viewport">
+        <div class="promo-slide-track">
+          <a href="https://www.omni2do.com/" target="_blank" rel="noopener noreferrer" class="promo-slide-item hover:underline">
+            ✨ Get 10% discount on your first order — Build your website, app, or custom software with OMNI2DO →
+          </a>
+          <a href="https://www.omni2do.com/" target="_blank" rel="noopener noreferrer" class="promo-slide-item hover:underline" aria-hidden="true">
+            ✨ Get 10% discount on your first order — Build your website, app, or custom software with OMNI2DO →
+          </a>
+        </div>
       </div>
     </div>
 
